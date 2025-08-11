@@ -50,9 +50,11 @@ while cap.isOpened():
             handedness = results.multi_handedness[hand_idx].classification[0].label
 
             if handedness == 'Left':
-                landmark = hand_landmarks.landmark[8]
-                print(f"left index finger: x={landmark.x}, y={landmark.y}")
-                mouse.move(landmark.x * width, landmark.y * height, absolute=True, duration=0.01) 
+                pass
+            elif handedness == 'Right':
+                landmark = hand_landmarks.landmark[4]
+                print(f"right thumb tip: x={landmark.x}, y={landmark.y}")
+                mouse.move(landmark.x * width, landmark.y * height, absolute=True, duration=0.01)
 
     #Draw hand landmarks
     if results.multi_hand_landmarks:
